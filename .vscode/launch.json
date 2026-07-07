@@ -5,10 +5,10 @@
             "name": "Depurar C",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "program": "${workspaceFolder}\\build\\001-ventas-distribuidora.exe",
             "args": [],
             "stopAtEntry": false,
-            "cwd": "${fileDirname}",
+            "cwd": "${workspaceFolder}\\ejercicios\\001-ventas-distribuidora",
             "environment": [
                 {
                     "name": "PATH",

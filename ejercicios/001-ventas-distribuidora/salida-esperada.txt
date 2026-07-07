@@ -1,0 +1,21 @@
+Ingresa el nombre del cliente
+Ingrese el codigo de producto: 'E' Eukanuba, 'R' Royal Canin, 'P' Proplan
+Ingrese la cantidad de bolsas de 3kg a comprar
+El cliente Fede, debe pagar $1700
+Desea realizar otra venta? S/N
+Ingresa el nombre del cliente
+Ingrese el codigo de producto: 'E' Eukanuba, 'R' Royal Canin, 'P' Proplan
+Ingrese la cantidad de bolsas de 3kg a comprar
+El cliente Pepe Argentina, debe pagar $3000
+Desea realizar otra venta? S/N
+Ingresa el nombre del cliente
+Ingrese el codigo de producto: 'E' Eukanuba, 'R' Royal Canin, 'P' Proplan
+Ingrese la cantidad de bolsas de 3kg a comprar
+El cliente Ana, debe pagar $1300
+Desea realizar otra venta? S/N
+Monto total de ventas general del dia $6000
+Compra maxima: $3000 R
+Compra minima: $1300 Ana
+Cantidad de clientes que compraron Eukanuba: 1
+Cantidad de clientes que compraron Royal Canin: 1
+Cantidad de clientes que compraron Proplan: 1

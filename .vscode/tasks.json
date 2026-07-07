@@ -2,6 +2,36 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Revisar C (linter)",
+            "type": "shell",
+            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "args": [
+                "-fsyntax-only",
+                "-fanalyzer",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Wshadow",
+                "-Wconversion",
+                "${workspaceFolder}\\ejercicios\\001-ventas-distribuidora\\main.c"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "clear": true,
+                "panel": "dedicated",
+                "reveal": "always"
+            },
+            "detail": "Revisa el ejercicio actual sin crear un .exe."
+        },
+        {
             "label": "Compilar C",
             "type": "shell",
             "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
@@ -9,24 +39,21 @@
                 "-g",
                 "-Wall",
                 "-Wextra",
-                "${file}",
+                "${workspaceFolder}\\ejercicios\\001-ventas-distribuidora\\main.c",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\build\\001-ventas-distribuidora.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}",
+                "cwd": "${workspaceFolder}",
                 "env": {
                     "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
                 }
             },
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
+            "group": "build",
             "problemMatcher": [
                 "$gcc"
             ],
-            "detail": "Compila el archivo C abierto."
+            "detail": "Compila el ejercicio actual."
         },
         {
             "label": "Compilar y ejecutar C",
@@ -36,12 +63,12 @@
                 "-g",
                 "-Wall",
                 "-Wextra",
-                "${file}",
+                "${workspaceFolder}\\ejercicios\\001-ventas-distribuidora\\main.c",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\build\\001-ventas-distribuidora.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}",
+                "cwd": "${workspaceFolder}",
                 "env": {
                     "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
                 }
@@ -50,26 +77,81 @@
                 "$gcc"
             ],
             "group": "test",
-            "detail": "Compila el archivo C abierto."
+            "detail": "Compila el ejercicio actual."
         },
         {
             "label": "Ejecutar C",
             "type": "shell",
-            "command": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "command": "${workspaceFolder}\\build\\001-ventas-distribuidora.exe",
             "options": {
-                "cwd": "${fileDirname}",
+                "cwd": "${workspaceFolder}",
                 "env": {
                     "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
                 }
             },
             "dependsOn": "Compilar y ejecutar C",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
             "problemMatcher": [],
             "presentation": {
                 "clear": true,
                 "panel": "dedicated",
                 "reveal": "always"
             },
-            "detail": "Compila y ejecuta el archivo C abierto."
+            "detail": "Compila y ejecuta el ejercicio actual."
+        },
+        {
+            "label": "Probar ejercicios",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\scripts\\run-tests.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "clear": true,
+                "panel": "dedicated",
+                "reveal": "always"
+            },
+            "detail": "Compila los ejercicios y compara entrada.test contra salida-esperada.txt."
+        },
+        {
+            "label": "Nuevo ejercicio",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\scripts\\nuevo-ejercicio.ps1",
+                "${input:nombreEjercicio}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "clear": true,
+                "panel": "dedicated",
+                "reveal": "always"
+            },
+            "detail": "Crea una carpeta de ejercicio copiando la plantilla."
+        }
+    ],
+    "inputs": [
+        {
+            "id": "nombreEjercicio",
+            "type": "promptString",
+            "description": "Nombre de la carpeta del ejercicio. Ejemplo: 002-promedio-notas",
+            "default": "002-nuevo-ejercicio"
         }
     ]
 }

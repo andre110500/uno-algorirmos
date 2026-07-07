@@ -1,0 +1,22 @@
+El Reto: Sistema de Ventas de Distribuidora
+Debes desarrollar una aplicación en C para registrar las ventas del día.
+Datos de entrada por cada venta:
+
+    Nombre del cliente (Cadena de caracteres).
+    Código de producto (char: 'E' Eukanuba, 'R' Royal Canin, 'P' Proplan).
+    Cantidad de bolsas de 3kg (entero).
+    Precio por bolsa: Aunque el enunciado da los valores ($1700, $1500, $1300), el programa debe asignar el precio correcto según el código ingresado.
+
+Eukanuba (Código 'E'): $1700.
+Royal Canin (Código 'R'): $1500.
+Proplan (Código 'P'): $1300.
+
+Condición de corte: El ingreso de datos termina cuando el usuario responde 'N' a la pregunta "¿Desea realizar otra venta? S/N".
+Lo que el programa debe informar:
+
+    Por cada venta: El nombre del cliente y el monto total a pagar (Cantidad * Precio).
+    Al finalizar el día:
+        a) Cantidad de clientes que compraron cada producto (tres contadores distintos).
+        b) El monto de la compra máxima junto con el código del producto, y el monto de la compra mínima junto con el nombre del cliente.
+        c) El monto total de ventas general del día.
+
